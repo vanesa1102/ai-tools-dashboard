@@ -1,13 +1,14 @@
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Card } from '../ui/card';
 import { useTranslation } from '../../../contexts/LanguageContext';
 import type { AdoptionRecord } from '../../../types';
 
 interface AdoptionTrendChartProps {
   data: AdoptionRecord[];
+  loading?: boolean;
 }
 
-export function AdoptionTrendChart({ data }: AdoptionTrendChartProps) {
+export function AdoptionTrendChart({ data, loading = false }: AdoptionTrendChartProps) {
   const { t } = useTranslation();
   
   return (
@@ -16,108 +17,98 @@ export function AdoptionTrendChart({ data }: AdoptionTrendChartProps) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t.dashboard.adoptionTrend}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t.dashboard.adoptionTrendSubtitle}</p>
       </div>
-      <ResponsiveContainer width="100%" height={350}>
-        <AreaChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-          <defs>
-            <linearGradient id="colorChatGPT" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
-            </linearGradient>
-            <linearGradient id="colorGemini" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
-            </linearGradient>
-            <linearGradient id="colorNotebook" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#10b981" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-            </linearGradient>
-            <linearGradient id="colorWindsurf" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/>
-            </linearGradient>
-            <linearGradient id="colorCursor" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#ef4444" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
-            </linearGradient>
-            <linearGradient id="colorCopilot" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.8}/>
-              <stop offset="95%" stopColor="#06b6d4" stopOpacity={0}/>
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:stroke-gray-700" />
-          <XAxis 
-            dataKey="month" 
-            stroke="#6b7280" 
-            style={{ fontSize: '12px' }}
-            tick={{ fill: '#6b7280' }}
-            className="dark:stroke-gray-400"
-          />
-          <YAxis 
-            stroke="#6b7280" 
-            style={{ fontSize: '12px' }}
-            tick={{ fill: '#6b7280' }}
-            className="dark:stroke-gray-400"
-          />
-          <Tooltip 
-            contentStyle={{ 
-              backgroundColor: 'white', 
-              border: '1px solid #e5e7eb',
-              borderRadius: '8px',
-              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-            }}
-            labelStyle={{ color: '#111827' }}
-          />
-          <Legend wrapperStyle={{ fontSize: '14px' }} />
-          <Area 
-            type="monotone" 
-            dataKey="ChatGPT" 
-            stackId="1" 
-            stroke="#8b5cf6" 
-            fill="url(#colorChatGPT)"
-            name="ChatGPT"
-          />
-          <Area 
-            type="monotone" 
-            dataKey="Gemini" 
-            stackId="1" 
-            stroke="#3b82f6" 
-            fill="url(#colorGemini)"
-            name="Gemini"
-          />
-          <Area 
-            type="monotone" 
-            dataKey="Notebook" 
-            stackId="1" 
-            stroke="#10b981" 
-            fill="url(#colorNotebook)"
-            name="Notebook"
-          />
-          <Area 
-            type="monotone" 
-            dataKey="Windsurf" 
-            stackId="1" 
-            stroke="#f59e0b" 
-            fill="url(#colorWindsurf)"
-            name="Windsurf"
-          />
-          <Area 
-            type="monotone" 
-            dataKey="Cursor" 
-            stackId="1" 
-            stroke="#ef4444" 
-            fill="url(#colorCursor)"
-            name="Cursor"
-          />
-          <Area 
-            type="monotone" 
-            dataKey="Copilot" 
-            stackId="1" 
-            stroke="#06b6d4" 
-            fill="url(#colorCopilot)"
-            name="Copilot"
-          />
-        </AreaChart>
-      </ResponsiveContainer>
+      
+      {loading ? (
+        <div className="h-[350px] flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Cargando datos...</p>
+          </div>
+        </div>
+      ) : (
+        <ResponsiveContainer width="100%" height={350}>
+          <LineChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:stroke-gray-700" />
+            <XAxis 
+              dataKey="month" 
+              stroke="#6b7280" 
+              style={{ fontSize: '12px' }}
+              tick={{ fill: '#6b7280' }}
+              className="dark:stroke-gray-400"
+            />
+            <YAxis 
+              stroke="#6b7280" 
+              style={{ fontSize: '12px' }}
+              tick={{ fill: '#6b7280' }}
+              className="dark:stroke-gray-400"
+            />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: 'white', 
+                border: '1px solid #e5e7eb',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+              }}
+              labelStyle={{ color: '#111827' }}
+            />
+            <Legend wrapperStyle={{ fontSize: '14px' }} />
+            <Line 
+              type="monotone" 
+              dataKey="ChatGPT" 
+              stroke="#8b5cf6" 
+              strokeWidth={3}
+              dot={{ fill: '#8b5cf6', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="ChatGPT"
+            />
+            <Line 
+              type="monotone" 
+              dataKey="Gemini" 
+              stroke="#3b82f6" 
+              strokeWidth={3}
+              dot={{ fill: '#3b82f6', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="Gemini"
+            />
+            <Line 
+              type="monotone" 
+              dataKey="Notebook" 
+              stroke="#10b981" 
+              strokeWidth={3}
+              dot={{ fill: '#10b981', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="Notebook"
+            />
+            <Line 
+              type="monotone" 
+              dataKey="Windsurf" 
+              stroke="#f59e0b" 
+              strokeWidth={3}
+              dot={{ fill: '#f59e0b', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="Windsurf"
+            />
+            <Line 
+              type="monotone" 
+              dataKey="Cursor" 
+              stroke="#ef4444" 
+              strokeWidth={3}
+              dot={{ fill: '#ef4444', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="Cursor"
+            />
+            <Line 
+              type="monotone" 
+              dataKey="Copilot" 
+              stroke="#06b6d4" 
+              strokeWidth={3}
+              dot={{ fill: '#06b6d4', r: 4 }}
+              activeDot={{ r: 6 }}
+              name="Copilot"
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      )}
     </Card>
   );
 }

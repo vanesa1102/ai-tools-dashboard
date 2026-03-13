@@ -8,6 +8,8 @@ import { KPISection } from '../components/kpi/KPISection';
 import { AdoptionTrendChart } from '../components/charts/AdoptionTrendChart';
 import { ToolComparisonChart } from '../components/charts/ToolComparisonChart';
 import { CategoryUsageChart } from '../components/charts/CategoryUsageChart';
+import { CodingToolsEvolutionChart } from '../components/charts/CodingToolsEvolutionChart';
+import { GeneralToolsEvolutionChart } from '../components/charts/GeneralToolsEvolutionChart';
 import { StatsCard } from '../components/stats/StatsCard';
 import { TimeFilter } from '../components/layout/TimeFilter';
 
@@ -43,11 +45,17 @@ export function Dashboard() {
 
       {/* Charts Grid */}
       <div className="space-y-6">
-        <AdoptionTrendChart data={data.adoptionTrend} />
+        <AdoptionTrendChart data={data.adoptionTrend} loading={loading} />
         
+        {/* Evolution Charts by Category */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ToolComparisonChart data={data.toolComparison} />
-          <CategoryUsageChart data={data.categoryBreakdown} />
+          <CodingToolsEvolutionChart data={data.codingToolsEvolution} loading={loading} />
+          <GeneralToolsEvolutionChart data={data.generalToolsEvolution} loading={loading} />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ToolComparisonChart data={data.toolComparison} loading={loading} />
+          <CategoryUsageChart data={data.categoryBreakdown} loading={loading} />
         </div>
       </div>
 

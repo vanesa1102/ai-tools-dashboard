@@ -1,4 +1,4 @@
-import { LayoutDashboard, Bot, BarChart3, Settings } from 'lucide-react';
+import { LayoutDashboard, Settings, FileText } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from '../../../contexts/LanguageContext';
 
@@ -17,9 +17,8 @@ function getNestedValue(obj: any, path: string): string {
 }
 
 const menuItems = [
-  { path: '/', label: 'sidebar.dashboard', icon: LayoutDashboard },
-  { path: '/herramientas', label: 'sidebar.tools', icon: Bot },
-  { path: '/analisis', label: 'sidebar.analysis', icon: BarChart3 },
+  { path: '/', label: 'sidebar.summary', icon: FileText },
+  { path: '/dashboard', label: 'sidebar.dashboard', icon: LayoutDashboard },
   { path: '/configuracion', label: 'sidebar.settings', icon: Settings },
 ];
 
@@ -52,7 +51,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Sidebar */}
       <aside 
         className={`
-          fixed left-0 top-[96px] h-[calc(100vh-112px)] w-64 bg-white border-r border-gray-200 
+          fixed left-0 top-[96px] h-[calc(100vh-112px)] w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700
           overflow-y-auto z-50 transition-transform duration-300
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
@@ -71,7 +70,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   flex items-center gap-3 px-4 py-3 rounded-lg transition-colors
                   ${active 
                     ? 'bg-[#3483FA] text-white' 
-                    : 'text-gray-700 hover:bg-gray-100'
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                   }
                 `}
               >
@@ -83,14 +82,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         </nav>
 
         {/* Bottom Section */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-gray-50">
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
           <div className="flex items-center gap-3 px-4 py-3">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-medium">
               AD
             </div>
             <div className="flex-1">
-              <p className="font-medium text-gray-900 text-sm">{t.sidebar.admin}</p>
-              <p className="text-xs text-gray-500">{t.sidebar.adminEmail}</p>
+              <p className="font-medium text-gray-900 dark:text-white text-sm">{t.sidebar.admin}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t.sidebar.adminEmail}</p>
             </div>
           </div>
         </div>

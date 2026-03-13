@@ -5,9 +5,10 @@ import type { ToolUsage } from '../../../types';
 
 interface ToolComparisonChartProps {
   data: ToolUsage[];
+  loading?: boolean;
 }
 
-export function ToolComparisonChart({ data }: ToolComparisonChartProps) {
+export function ToolComparisonChart({ data, loading = false }: ToolComparisonChartProps) {
   const { t } = useTranslation();
   
   return (
@@ -16,43 +17,53 @@ export function ToolComparisonChart({ data }: ToolComparisonChartProps) {
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t.dashboard.toolComparison}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t.dashboard.toolComparisonSubtitle}</p>
       </div>
-      <ResponsiveContainer width="100%" height={350}>
-        <BarChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis 
-            dataKey="tool" 
-            stroke="#6b7280" 
-            style={{ fontSize: '12px' }}
-            tick={{ fill: '#6b7280' }}
-          />
-          <YAxis 
-            stroke="#6b7280" 
-            style={{ fontSize: '12px' }}
-            tick={{ fill: '#6b7280' }}
-          />
-          <Tooltip 
-            contentStyle={{ 
-              backgroundColor: 'white', 
-              border: '1px solid #e5e7eb',
-              borderRadius: '8px',
-              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-            }}
-          />
-          <Legend wrapperStyle={{ fontSize: '14px' }} />
-          <Bar 
-            dataKey="users" 
-            fill="#8b5cf6" 
-            radius={[8, 8, 0, 0]} 
-            name={t.dashboard.activeUsers}
-          />
-          <Bar 
-            dataKey="engagement" 
-            fill="#3b82f6" 
-            radius={[8, 8, 0, 0]} 
-            name={t.dashboard.engagedUsers}
-          />
-        </BarChart>
-      </ResponsiveContainer>
+      
+      {loading ? (
+        <div className="h-[350px] flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Cargando datos...</p>
+          </div>
+        </div>
+      ) : (
+        <ResponsiveContainer width="100%" height={350}>
+          <BarChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <XAxis 
+              dataKey="tool" 
+              stroke="#6b7280" 
+              style={{ fontSize: '12px' }}
+              tick={{ fill: '#6b7280' }}
+            />
+            <YAxis 
+              stroke="#6b7280" 
+              style={{ fontSize: '12px' }}
+              tick={{ fill: '#6b7280' }}
+            />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: 'white', 
+                border: '1px solid #e5e7eb',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+              }}
+            />
+            <Legend wrapperStyle={{ fontSize: '14px' }} />
+            <Bar 
+              dataKey="users" 
+              fill="#8b5cf6" 
+              radius={[8, 8, 0, 0]} 
+              name={t.dashboard.activeUsers}
+            />
+            <Bar 
+              dataKey="engagement" 
+              fill="#3b82f6" 
+              radius={[8, 8, 0, 0]} 
+              name={t.dashboard.engagedUsers}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      )}
     </Card>
   );
 }

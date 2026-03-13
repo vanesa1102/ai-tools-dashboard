@@ -3,6 +3,7 @@ export const translations = {
     // Sidebar
     sidebar: {
       dashboard: 'Dashboard',
+      summary: 'Resumo',
       tools: 'Ferramentas IA',
       analysis: 'Análise',
       settings: 'Configurações',
@@ -20,19 +21,19 @@ export const translations = {
       adoptionRate: 'Taxa de Adoção',
       activeTools: 'Ferramentas IA Ativas',
       engagementScore: 'Pontuação de Engajamento',
-      vsLastMonth: 'vs mês anterior',
+      vsLastMonth: 'vs período anterior',
       
       // Charts
       adoptionTrend: 'Tendência de Adoção de Ferramentas IA',
-      adoptionTrendSubtitle: 'Usuários ativos mensais por ferramenta',
+      adoptionTrendSubtitle: 'Evolução de usuários ativos por ferramenta',
       toolComparison: 'Comparação de Ferramentas',
-      toolComparisonSubtitle: 'Usuários ativos vs taxa de engajamento',
+      toolComparisonSubtitle: 'Usuários ativos vs uso frequente/diário',
       usageByCategory: 'Uso por Categoria',
-      usageByCategorySubtitle: 'Total de usuários ativos por categoria de ferramenta IA',
+      usageByCategorySubtitle: 'Usuários únicos usando pelo menos uma ferramenta por categoria',
       
       // Chart labels
       activeUsers: 'Usuários Ativos',
-      engagedUsers: 'Usuários Engajados',
+      engagedUsers: 'Uso Frequente/Diário',
       
       // Stats cards
       mostPopular: 'Ferramenta Mais Popular',
@@ -46,6 +47,55 @@ export const translations = {
       last90Days: 'Últimos 90 dias',
       last12Months: 'Últimos 12 meses',
       allTime: 'Todo o tempo',
+      
+      // Loading
+      loadingData: 'Carregando dados...',
+      
+      // Evolution charts
+      codingToolsEvolution: 'Evolução - Ferramentas de Código',
+      codingToolsEvolutionSubtitle: 'Usuários únicos por nível de uso em ferramentas de código (Windsurf, Cursor, Copilot)',
+      generalToolsEvolution: 'Evolução - Ferramentas Gerais',
+      generalToolsEvolutionSubtitle: 'Usuários únicos por nível de uso em ferramentas gerais (ChatGPT, Gemini, Notebook)',
+      noUse: 'Sem Uso',
+      low: 'Baixo',
+      frequent: 'Frequente',
+      daily: 'Diário',
+    },
+    
+    // Resumen/Summary
+    summary: {
+      title: 'Resumo Executivo',
+      subtitle: 'Estado do último mês - Análise detalhada de adoção de ferramentas IA',
+      codingTools: 'Ferramentas de Código',
+      generalTools: 'Ferramentas Gerais',
+      active: 'Ativo',
+      dailyUsers: 'Usuários Diários',
+      frequentUsers: 'Usuários Frequentes',
+      lowUsage: 'Uso Baixo',
+    },
+    
+    // Executive Summary
+    executive: {
+      title: 'Resumo Executivo',
+      lastMonthStatus: 'Estado do último mês',
+      updatedAgo: 'Atualizado há 5 min',
+      teamSize: 'Tamanho da Equipe',
+      totalEmployees: 'funcionários totais',
+      dailyUsers: 'Usuários Diários',
+      dailyUsersDesc: 'usam IA diariamente',
+      frequentUsers: 'Usuários Frequentes',
+      frequentUsersDesc: 'usam IA semanalmente',
+      lowUsers: 'Usuários Baixo',
+      lowUsersDesc: 'uso ocasional',
+      noUse: 'Usuários Sem Uso',
+      noUseDesc: 'não usaram IA este mês',
+      highAdoption: 'Adoção Alta',
+      highAdoptionDesc: 'da equipe está usando ferramentas de IA ativamente este mês',
+      dailyGrowth: 'Usuários Diários',
+      dailyGrowthDesc: 'Crescimento de',
+      dailyGrowthDesc2: 'em usuários que usam IA todos os dias',
+      opportunity: 'Oportunidade',
+      opportunityDesc: 'usuários ainda não adotaram IA - oportunidade de capacitação',
     },
     
     // States
@@ -82,6 +132,7 @@ export const translations = {
     // Sidebar
     sidebar: {
       dashboard: 'Dashboard',
+      summary: 'Resumen',
       tools: 'Herramientas IA',
       analysis: 'Análisis',
       settings: 'Configuración',
@@ -99,19 +150,19 @@ export const translations = {
       adoptionRate: 'Tasa de Adopción',
       activeTools: 'Herramientas IA Activas',
       engagementScore: 'Puntuación de Engagement',
-      vsLastMonth: 'vs mes anterior',
+      vsLastMonth: 'vs período anterior',
       
       // Charts
       adoptionTrend: 'Tendencia de Adopción de Herramientas IA',
-      adoptionTrendSubtitle: 'Usuarios activos mensuales por herramienta',
+      adoptionTrendSubtitle: 'Evolución de usuarios activos por herramienta',
       toolComparison: 'Comparación de Herramientas',
-      toolComparisonSubtitle: 'Usuarios activos vs tasa de engagement',
+      toolComparisonSubtitle: 'Usuarios activos vs uso frecuente/diario',
       usageByCategory: 'Uso por Categoría',
-      usageByCategorySubtitle: 'Total de usuarios activos por categoría de herramienta IA',
+      usageByCategorySubtitle: 'Usuarios únicos que usan al menos una herramienta por categoría',
       
       // Chart labels
       activeUsers: 'Usuarios Activos',
-      engagedUsers: 'Usuarios Comprometidos',
+      engagedUsers: 'Uso Frecuente/Diario',
       
       // Stats cards
       mostPopular: 'Herramienta Más Popular',
@@ -125,6 +176,55 @@ export const translations = {
       last90Days: 'Últimos 90 días',
       last12Months: 'Últimos 12 meses',
       allTime: 'Todo el tiempo',
+      
+      // Loading
+      loadingData: 'Cargando datos...',
+      
+      // Evolution charts
+      codingToolsEvolution: 'Evolución - Herramientas de Código',
+      codingToolsEvolutionSubtitle: 'Usuarios únicos por nivel de uso en herramientas de código (Windsurf, Cursor, Copilot)',
+      generalToolsEvolution: 'Evolución - Herramientas Generales',
+      generalToolsEvolutionSubtitle: 'Usuarios únicos por nivel de uso en herramientas generales (ChatGPT, Gemini, Notebook)',
+      noUse: 'Sin Uso',
+      low: 'Bajo',
+      frequent: 'Frecuente',
+      daily: 'Diario',
+    },
+    
+    // Resumen/Summary
+    summary: {
+      title: 'Resumen Ejecutivo',
+      subtitle: 'Estado del último mes - Análisis detallado de adopción de herramientas IA',
+      codingTools: 'Herramientas de Código',
+      generalTools: 'Herramientas Generales',
+      active: 'Activo',
+      dailyUsers: 'Usuarios Diarios',
+      frequentUsers: 'Usuarios Frecuentes',
+      lowUsage: 'Uso Bajo',
+    },
+    
+    // Executive Summary
+    executive: {
+      title: 'Resumen Ejecutivo',
+      lastMonthStatus: 'Estado del último mes',
+      updatedAgo: 'Actualizado hace 5 min',
+      teamSize: 'Tamaño del Equipo',
+      totalEmployees: 'empleados totales',
+      dailyUsers: 'Usuarios Diarios',
+      dailyUsersDesc: 'usan IA diariamente',
+      frequentUsers: 'Usuarios Frecuentes',
+      frequentUsersDesc: 'usan IA semanalmente',
+      lowUsers: 'Usuarios Bajo',
+      lowUsersDesc: 'uso ocasional',
+      noUse: 'Usuarios Sin Uso',
+      noUseDesc: 'no han usado IA este mes',
+      highAdoption: 'Adopción Alta',
+      highAdoptionDesc: 'del equipo está usando herramientas de IA activamente este mes',
+      dailyGrowth: 'Usuarios Diarios',
+      dailyGrowthDesc: 'Crecimiento del',
+      dailyGrowthDesc2: 'en usuarios que usan IA todos los días',
+      opportunity: 'Oportunidad',
+      opportunityDesc: 'usuarios aún no han adoptado IA - oportunidad de capacitación',
     },
     
     // States
@@ -161,6 +261,7 @@ export const translations = {
     // Sidebar
     sidebar: {
       dashboard: 'Dashboard',
+      summary: 'Summary',
       tools: 'AI Tools',
       analysis: 'Analysis',
       settings: 'Settings',
@@ -178,19 +279,19 @@ export const translations = {
       adoptionRate: 'Adoption Rate',
       activeTools: 'Active AI Tools',
       engagementScore: 'Engagement Score',
-      vsLastMonth: 'vs last month',
+      vsLastMonth: 'vs previous period',
       
       // Charts
       adoptionTrend: 'AI Tool Adoption Trend',
-      adoptionTrendSubtitle: 'Monthly active users across AI tools',
+      adoptionTrendSubtitle: 'Active users evolution by tool',
       toolComparison: 'Tool Comparison',
-      toolComparisonSubtitle: 'Active users vs engagement rate',
+      toolComparisonSubtitle: 'Active users vs frequent/daily usage',
       usageByCategory: 'Usage by Category',
-      usageByCategorySubtitle: 'Total active users by AI tool category',
+      usageByCategorySubtitle: 'Unique users using at least one tool per category',
       
       // Chart labels
       activeUsers: 'Active Users',
-      engagedUsers: 'Engaged Users',
+      engagedUsers: 'Frequent/Daily Use',
       
       // Stats cards
       mostPopular: 'Most Popular Tool',
@@ -204,6 +305,55 @@ export const translations = {
       last90Days: 'Last 90 days',
       last12Months: 'Last 12 months',
       allTime: 'All time',
+      
+      // Loading
+      loadingData: 'Loading data...',
+      
+      // Evolution charts
+      codingToolsEvolution: 'Evolution - Coding Tools',
+      codingToolsEvolutionSubtitle: 'Unique users by usage level in coding tools (Windsurf, Cursor, Copilot)',
+      generalToolsEvolution: 'Evolution - General Tools',
+      generalToolsEvolutionSubtitle: 'Unique users by usage level in general tools (ChatGPT, Gemini, Notebook)',
+      noUse: 'No Use',
+      low: 'Low',
+      frequent: 'Frequent',
+      daily: 'Daily',
+    },
+    
+    // Resumen/Summary
+    summary: {
+      title: 'Executive Summary',
+      subtitle: 'Last month status - Detailed analysis of AI tools adoption',
+      codingTools: 'Coding Tools',
+      generalTools: 'General Tools',
+      active: 'Active',
+      dailyUsers: 'Daily Users',
+      frequentUsers: 'Frequent Users',
+      lowUsage: 'Low Usage',
+    },
+    
+    // Executive Summary
+    executive: {
+      title: 'Executive Summary',
+      lastMonthStatus: 'Last month status',
+      updatedAgo: 'Updated 5 min ago',
+      teamSize: 'Team Size',
+      totalEmployees: 'total employees',
+      dailyUsers: 'Daily Users',
+      dailyUsersDesc: 'use AI daily',
+      frequentUsers: 'Frequent Users',
+      frequentUsersDesc: 'use AI weekly',
+      lowUsers: 'Low Users',
+      lowUsersDesc: 'occasional use',
+      noUse: 'No Use Users',
+      noUseDesc: 'have not used AI this month',
+      highAdoption: 'High Adoption',
+      highAdoptionDesc: 'of the team is actively using AI tools this month',
+      dailyGrowth: 'Daily Users',
+      dailyGrowthDesc: 'Growth of',
+      dailyGrowthDesc2: 'in users who use AI every day',
+      opportunity: 'Opportunity',
+      opportunityDesc: 'users have not yet adopted AI - training opportunity',
     },
     
     // States
@@ -243,6 +393,7 @@ export type Language = keyof typeof translations;
 type TranslationStructure = {
   sidebar: {
     dashboard: string;
+    summary: string;
     tools: string;
     analysis: string;
     settings: string;
@@ -274,6 +425,47 @@ type TranslationStructure = {
     last90Days: string;
     last12Months: string;
     allTime: string;
+    loadingData: string;
+    codingToolsEvolution: string;
+    codingToolsEvolutionSubtitle: string;
+    generalToolsEvolution: string;
+    generalToolsEvolutionSubtitle: string;
+    noUse: string;
+    low: string;
+    frequent: string;
+    daily: string;
+  };
+  summary: {
+    title: string;
+    subtitle: string;
+    codingTools: string;
+    generalTools: string;
+    active: string;
+    dailyUsers: string;
+    frequentUsers: string;
+    lowUsage: string;
+  };
+  executive: {
+    title: string;
+    lastMonthStatus: string;
+    updatedAgo: string;
+    teamSize: string;
+    totalEmployees: string;
+    dailyUsers: string;
+    dailyUsersDesc: string;
+    frequentUsers: string;
+    frequentUsersDesc: string;
+    lowUsers: string;
+    lowUsersDesc: string;
+    noUse: string;
+    noUseDesc: string;
+    highAdoption: string;
+    highAdoptionDesc: string;
+    dailyGrowth: string;
+    dailyGrowthDesc: string;
+    dailyGrowthDesc2: string;
+    opportunity: string;
+    opportunityDesc: string;
   };
   states: {
     loading: string;

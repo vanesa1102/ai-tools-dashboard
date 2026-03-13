@@ -58,12 +58,41 @@ export interface KPIMetrics {
   };
 }
 
+export interface ExecutiveSummaryData {
+  teamSize: number;
+  dailyUsers: number;
+  dailyPercentage: number;
+  dailyChange: number;
+  frequentUsers: number;
+  frequentPercentage: number;
+  frequentChange: number;
+  lowUsers: number;
+  lowPercentage: number;
+  lowChange: number;
+  noUseUsers: number;
+  noUsePercentage: number;
+  noUseChange: number;
+  adoptionRate: number;
+  lastUpdated: string;
+}
+
+export interface UsageLevelEvolution {
+  month: string;
+  noUse: number;
+  low: number;
+  frequent: number;
+  daily: number;
+}
+
 export interface DashboardData {
   kpis: KPIMetrics;
+  executiveSummary: ExecutiveSummaryData;
   adoptionTrend: AdoptionRecord[];
   toolComparison: ToolUsage[];
   categoryBreakdown: CategoryUsage[];
   usageLevelDistribution: UsageLevelDistribution[];
+  codingToolsEvolution: UsageLevelEvolution[];
+  generalToolsEvolution: UsageLevelEvolution[];
   topStats: {
     mostPopular: { tool: string; users: number };
     fastestGrowing: { tool: string; users: number; growth: number };
