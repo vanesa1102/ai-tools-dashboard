@@ -1,6 +1,6 @@
 export function ResumenSkeleton() {
   return (
-    <div className="space-y-8 animate-pulse">
+    <div className="space-y-8 animate-pulse" data-testid="resumen-skeleton">
       {/* Header Skeleton */}
       <div>
         <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-56 mb-2"></div>
