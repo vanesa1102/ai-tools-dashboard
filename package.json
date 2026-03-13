@@ -1,11 +1,14 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "ai-tools-dashboard",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Professional dashboard for AI adoption metrics visualization",
   "scripts": {
+    "dev": "vite",
     "build": "vite build",
-    "dev": "vite"
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

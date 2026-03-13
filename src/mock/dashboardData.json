@@ -1,0 +1,54 @@
+{
+  "kpis": {
+    "totalActiveUsers": 25480,
+    "adoptionRate": 84.2,
+    "activeTools": 24,
+    "engagementScore": 92.8,
+    "changes": {
+      "totalActiveUsers": 12.5,
+      "adoptionRate": 8.3,
+      "activeTools": 4.2,
+      "engagementScore": -2.1
+    }
+  },
+  "adoptionTrend": [
+    { "month": "Jan", "ChatGPT": 4000, "MidJourney": 2400, "GitHub": 2400, "Notion": 1800 },
+    { "month": "Feb", "ChatGPT": 4500, "MidJourney": 2800, "GitHub": 2600, "Notion": 2100 },
+    { "month": "Mar", "ChatGPT": 5200, "MidJourney": 3100, "GitHub": 2900, "Notion": 2400 },
+    { "month": "Apr", "ChatGPT": 5800, "MidJourney": 3600, "GitHub": 3200, "Notion": 2800 },
+    { "month": "May", "ChatGPT": 6500, "MidJourney": 4100, "GitHub": 3600, "Notion": 3200 },
+    { "month": "Jun", "ChatGPT": 7200, "MidJourney": 4600, "GitHub": 4000, "Notion": 3600 },
+    { "month": "Jul", "ChatGPT": 7800, "MidJourney": 5100, "GitHub": 4400, "Notion": 4000 },
+    { "month": "Aug", "ChatGPT": 8500, "MidJourney": 5600, "GitHub": 4800, "Notion": 4400 }
+  ],
+  "toolComparison": [
+    { "tool": "ChatGPT", "users": 8500, "engagement": 7200 },
+    { "tool": "MidJourney", "users": 5600, "engagement": 4800 },
+    { "tool": "GitHub Copilot", "users": 4800, "engagement": 4200 },
+    { "tool": "Notion AI", "users": 4400, "engagement": 3800 },
+    { "tool": "Jasper", "users": 3200, "engagement": 2600 },
+    { "tool": "Copy.ai", "users": 2800, "engagement": 2200 }
+  ],
+  "categoryBreakdown": [
+    { "category": "Content Creation", "value": 12500 },
+    { "category": "Code Generation", "value": 9800 },
+    { "category": "Design", "value": 7600 },
+    { "category": "Productivity", "value": 6400 },
+    { "category": "Data Analysis", "value": 4200 }
+  ],
+  "topStats": {
+    "mostPopular": {
+      "tool": "ChatGPT",
+      "users": 8500
+    },
+    "fastestGrowing": {
+      "tool": "MidJourney",
+      "users": 5600,
+      "growth": 42
+    },
+    "avgSessionTime": {
+      "minutes": 28.5,
+      "change": 15
+    }
+  }
+}

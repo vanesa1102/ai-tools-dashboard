@@ -1,0 +1,54 @@
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Card } from '../ui/card';
+import { useTranslation } from '../../../contexts/LanguageContext';
+import type { CategoryUsage } from '../../../types';
+
+interface CategoryUsageChartProps {
+  data: CategoryUsage[];
+}
+
+export function CategoryUsageChart({ data }: CategoryUsageChartProps) {
+  const { t } = useTranslation();
+  
+  return (
+    <Card className="p-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t.dashboard.usageByCategory}</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t.dashboard.usageByCategorySubtitle}</p>
+      </div>
+      <ResponsiveContainer width="100%" height={300}>
+        <BarChart data={data} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+          <XAxis 
+            type="number" 
+            stroke="#6b7280" 
+            style={{ fontSize: '12px' }}
+            tick={{ fill: '#6b7280' }}
+          />
+          <YAxis 
+            dataKey="category" 
+            type="category" 
+            stroke="#6b7280" 
+            style={{ fontSize: '12px' }} 
+            width={120}
+            tick={{ fill: '#6b7280' }}
+          />
+          <Tooltip 
+            contentStyle={{ 
+              backgroundColor: 'white', 
+              border: '1px solid #e5e7eb',
+              borderRadius: '8px',
+              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+            }}
+          />
+          <Bar 
+            dataKey="value" 
+            fill="#10b981" 
+            radius={[0, 8, 8, 0]} 
+            name={t.dashboard.activeUsers}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </Card>
+  );
+}

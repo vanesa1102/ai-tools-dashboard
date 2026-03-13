@@ -1,180 +1,266 @@
-import { Bot, Palette, Code, FileText, MessageSquare, Sparkles, TrendingUp, Users } from 'lucide-react';
+import { Bot, Code, MessageSquare, Sparkles, TrendingUp, Users, Zap } from 'lucide-react';
 import { Card } from '../components/ui/card';
+import { useTranslation } from '../../contexts/LanguageContext';
 
 const tools = [
+  // Coding Tools
   {
     id: 1,
-    name: 'ChatGPT',
-    category: 'Conversación',
-    icon: MessageSquare,
-    users: 8500,
-    growth: 12.5,
-    status: 'Activo',
-    description: 'Asistente conversacional de IA para múltiples tareas',
-    color: 'bg-purple-500',
-    lightColor: 'bg-purple-100',
-    textColor: 'text-purple-600'
+    name: 'Windsurf',
+    category: 'Coding Tools',
+    icon: Zap,
+    users: 45,
+    growth: 35.2,
+    status: 'active',
+    description: 'AI-powered code editor with intelligent suggestions',
+    color: 'bg-cyan-500',
+    lightColor: 'bg-cyan-100',
+    textColor: 'text-cyan-600',
+    dailyUsers: 28,
+    frequentUsers: 12,
+    lowUsers: 5
   },
   {
     id: 2,
-    name: 'MidJourney',
-    category: 'Diseño',
-    icon: Palette,
-    users: 5600,
-    growth: 42.3,
-    status: 'Activo',
-    description: 'Generación de imágenes con IA',
-    color: 'bg-pink-500',
-    lightColor: 'bg-pink-100',
-    textColor: 'text-pink-600'
+    name: 'Cursor',
+    category: 'Coding Tools',
+    icon: Code,
+    users: 52,
+    growth: 42.8,
+    status: 'active',
+    description: 'AI-first code editor for faster development',
+    color: 'bg-blue-500',
+    lightColor: 'bg-blue-100',
+    textColor: 'text-blue-600',
+    dailyUsers: 35,
+    frequentUsers: 13,
+    lowUsers: 4
   },
   {
     id: 3,
-    name: 'GitHub Copilot',
-    category: 'Código',
+    name: 'Copilot',
+    category: 'Coding Tools',
     icon: Code,
-    users: 4800,
-    growth: 28.7,
-    status: 'Activo',
-    description: 'Asistente de programación con IA',
-    color: 'bg-blue-500',
-    lightColor: 'bg-blue-100',
-    textColor: 'text-blue-600'
+    users: 68,
+    growth: 28.5,
+    status: 'active',
+    description: 'GitHub AI pair programmer',
+    color: 'bg-indigo-500',
+    lightColor: 'bg-indigo-100',
+    textColor: 'text-indigo-600',
+    dailyUsers: 42,
+    frequentUsers: 18,
+    lowUsers: 8
   },
+  // General Tools
   {
     id: 4,
-    name: 'Notion AI',
-    category: 'Productividad',
-    icon: FileText,
-    users: 4400,
-    growth: 18.2,
-    status: 'Activo',
-    description: 'Asistente de escritura y organización',
-    color: 'bg-gray-500',
-    lightColor: 'bg-gray-100',
-    textColor: 'text-gray-600'
+    name: 'ChatGPT',
+    category: 'General Tools',
+    icon: MessageSquare,
+    users: 125,
+    growth: 45.3,
+    status: 'active',
+    description: 'Conversational AI assistant for multiple tasks',
+    color: 'bg-green-500',
+    lightColor: 'bg-green-100',
+    textColor: 'text-green-600',
+    dailyUsers: 85,
+    frequentUsers: 28,
+    lowUsers: 12
   },
   {
     id: 5,
-    name: 'Jasper',
-    category: 'Contenido',
+    name: 'Gemini',
+    category: 'General Tools',
     icon: Sparkles,
-    users: 3200,
-    growth: 15.4,
-    status: 'Activo',
-    description: 'Creación de contenido con IA',
-    color: 'bg-indigo-500',
-    lightColor: 'bg-indigo-100',
-    textColor: 'text-indigo-600'
+    users: 78,
+    growth: 52.1,
+    status: 'active',
+    description: 'Google AI for research and content creation',
+    color: 'bg-purple-500',
+    lightColor: 'bg-purple-100',
+    textColor: 'text-purple-600',
+    dailyUsers: 48,
+    frequentUsers: 22,
+    lowUsers: 8
   },
   {
     id: 6,
-    name: 'Copy.ai',
-    category: 'Contenido',
+    name: 'Notebook',
+    category: 'General Tools',
     icon: Bot,
-    users: 2800,
-    growth: 22.1,
-    status: 'Activo',
-    description: 'Generador de copys con IA',
-    color: 'bg-green-500',
-    lightColor: 'bg-green-100',
-    textColor: 'text-green-600'
-  },
-  {
-    id: 7,
-    name: 'DALL-E',
-    category: 'Diseño',
-    icon: Palette,
-    users: 3400,
-    growth: 31.5,
-    status: 'Activo',
-    description: 'Generación de imágenes desde texto',
+    users: 42,
+    growth: 18.7,
+    status: 'active',
+    description: 'AI-powered note-taking and organization',
     color: 'bg-orange-500',
     lightColor: 'bg-orange-100',
-    textColor: 'text-orange-600'
-  },
-  {
-    id: 8,
-    name: 'Tabnine',
-    category: 'Código',
-    icon: Code,
-    users: 2100,
-    growth: 8.3,
-    status: 'Activo',
-    description: 'Autocompletado de código inteligente',
-    color: 'bg-teal-500',
-    lightColor: 'bg-teal-100',
-    textColor: 'text-teal-600'
+    textColor: 'text-orange-600',
+    dailyUsers: 22,
+    frequentUsers: 14,
+    lowUsers: 6
   }
 ];
 
 export function HerramientasIA() {
+  const { t } = useTranslation();
+
+  const codingTools = tools.filter(tool => tool.category === 'Coding Tools');
+  const generalTools = tools.filter(tool => tool.category === 'General Tools');
+
+  const totalUsers = tools.reduce((sum, tool) => sum + tool.users, 0);
+  const avgGrowth = (tools.reduce((sum, tool) => sum + tool.growth, 0) / tools.length).toFixed(1);
+
   return (
-    <div>
+    <div className="space-y-8">
       {/* Header */}
-      <div className="mb-8">
-        <h2 className="text-2xl font-semibold text-gray-900 mb-2">Herramientas de IA</h2>
-        <p className="text-gray-600">Gestiona y monitorea todas las herramientas de IA disponibles</p>
+      <div>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+          {t.sidebar.tools}
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400">
+          Gestiona y monitorea todas las herramientas de IA disponibles
+        </p>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-6">
-        <div className="flex-1">
-          <input
-            type="text"
-            placeholder="Buscar herramientas..."
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
-          />
+      {/* Summary Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total de Herramientas</p>
+              <p className="text-3xl font-bold text-gray-900 dark:text-white">{tools.length}</p>
+            </div>
+            <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+              <Bot className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Usuarios Totales</p>
+              <p className="text-3xl font-bold text-gray-900 dark:text-white">{totalUsers}</p>
+            </div>
+            <div className="p-3 bg-green-100 dark:bg-green-900 rounded-lg">
+              <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Crecimiento Promedio</p>
+              <p className="text-3xl font-bold text-gray-900 dark:text-white">+{avgGrowth}%</p>
+            </div>
+            <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
+              <TrendingUp className="w-8 h-8 text-purple-600 dark:text-purple-400" />
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      {/* Coding Tools Section */}
+      <div>
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+          Coding Tools
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {codingTools.map((tool) => (
+            <Card key={tool.id} className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+              <div className="flex items-start justify-between mb-4">
+                <div className={`p-3 rounded-lg ${tool.lightColor} dark:opacity-20`}>
+                  <tool.icon className={`w-6 h-6 ${tool.textColor}`} />
+                </div>
+                <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded-full">
+                  Activo
+                </span>
+              </div>
+
+              <h3 className="font-semibold text-gray-900 dark:text-white mb-1 text-lg">{tool.name}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{tool.description}</p>
+
+              <div className="space-y-2 mb-4">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Daily Users:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.dailyUsers}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Frequent Users:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.frequentUsers}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Low Usage:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.lowUsers}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex items-center gap-1 text-sm">
+                  <Users className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">{tool.users}</span>
+                </div>
+                <div className="flex items-center gap-1 text-sm">
+                  <TrendingUp className="w-4 h-4 text-green-600 dark:text-green-400" />
+                  <span className="text-green-600 dark:text-green-400 font-medium">+{tool.growth}%</span>
+                </div>
+              </div>
+            </Card>
+          ))}
         </div>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-          <option>Todas las categorías</option>
-          <option>Conversación</option>
-          <option>Diseño</option>
-          <option>Código</option>
-          <option>Productividad</option>
-          <option>Contenido</option>
-        </select>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-          <option>Ordenar por: Más usados</option>
-          <option>Mayor crecimiento</option>
-          <option>Nombre A-Z</option>
-        </select>
       </div>
 
-      {/* Tools Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {tools.map((tool) => (
-          <Card key={tool.id} className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`p-3 rounded-lg ${tool.lightColor}`}>
-                <tool.icon className={`w-6 h-6 ${tool.textColor}`} />
+      {/* General Tools Section */}
+      <div>
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+          General Tools
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {generalTools.map((tool) => (
+            <Card key={tool.id} className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+              <div className="flex items-start justify-between mb-4">
+                <div className={`p-3 rounded-lg ${tool.lightColor} dark:opacity-20`}>
+                  <tool.icon className={`w-6 h-6 ${tool.textColor}`} />
+                </div>
+                <span className="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-medium rounded-full">
+                  Activo
+                </span>
               </div>
-              <span className="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
-                {tool.status}
-              </span>
-            </div>
 
-            <h3 className="font-semibold text-gray-900 mb-1">{tool.name}</h3>
-            <p className="text-sm text-gray-500 mb-4">{tool.description}</p>
+              <h3 className="font-semibold text-gray-900 dark:text-white mb-1 text-lg">{tool.name}</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{tool.description}</p>
 
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
-                {tool.category}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-              <div className="flex items-center gap-1 text-sm">
-                <Users className="w-4 h-4 text-gray-500" />
-                <span className="text-gray-700 font-medium">{tool.users.toLocaleString()}</span>
+              <div className="space-y-2 mb-4">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Daily Users:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.dailyUsers}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Frequent Users:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.frequentUsers}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600 dark:text-gray-400">Low Usage:</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{tool.lowUsers}</span>
+                </div>
               </div>
-              <div className="flex items-center gap-1 text-sm">
-                <TrendingUp className="w-4 h-4 text-green-600" />
-                <span className="text-green-600 font-medium">+{tool.growth}%</span>
+
+              <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex items-center gap-1 text-sm">
+                  <Users className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">{tool.users}</span>
+                </div>
+                <div className="flex items-center gap-1 text-sm">
+                  <TrendingUp className="w-4 h-4 text-green-600 dark:text-green-400" />
+                  <span className="text-green-600 dark:text-green-400 font-medium">+{tool.growth}%</span>
+                </div>
               </div>
-            </div>
-          </Card>
-        ))}
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   );
