@@ -1,6 +1,6 @@
-import { ResumenSkeleton } from '../components/layout/ResumenSkeleton';
-import { ErrorState } from '../components/layout/ErrorState';
-import { EmptyState } from '../components/layout/EmptyState';
+import { ResumenSkeleton } from '../components/skeletons/ResumenSkeleton';
+import { ErrorState } from '../components/ui/ErrorState';
+import { EmptyState } from '../components/ui/EmptyState';
 import { ExecutiveSummary } from '../components/executive/ExecutiveSummary';
 import { Card } from '../components/ui/card';
 import { Bot, Code, MessageSquare, Sparkles, Users, Zap } from 'lucide-react';
@@ -17,7 +17,7 @@ export function Resumen() {
       name: 'Windsurf',
       category: 'Coding Tools',
       icon: Zap,
-      description: 'AI-powered code editor with intelligent suggestions',
+      descriptionKey: 'windsurf',
       color: 'bg-cyan-500',
       lightColor: 'bg-cyan-100',
       textColor: 'text-cyan-600',
@@ -26,7 +26,7 @@ export function Resumen() {
       name: 'Cursor',
       category: 'Coding Tools',
       icon: Code,
-      description: 'AI-first code editor for faster development',
+      descriptionKey: 'cursor',
       color: 'bg-blue-500',
       lightColor: 'bg-blue-100',
       textColor: 'text-blue-600',
@@ -35,7 +35,7 @@ export function Resumen() {
       name: 'Copilot',
       category: 'Coding Tools',
       icon: Code,
-      description: 'GitHub AI pair programmer',
+      descriptionKey: 'copilot',
       color: 'bg-indigo-500',
       lightColor: 'bg-indigo-100',
       textColor: 'text-indigo-600',
@@ -44,7 +44,7 @@ export function Resumen() {
       name: 'ChatGPT',
       category: 'General Tools',
       icon: MessageSquare,
-      description: 'Conversational AI assistant for multiple tasks',
+      descriptionKey: 'chatgpt',
       color: 'bg-green-500',
       lightColor: 'bg-green-100',
       textColor: 'text-green-600',
@@ -53,7 +53,7 @@ export function Resumen() {
       name: 'Gemini',
       category: 'General Tools',
       icon: Sparkles,
-      description: 'Google AI for research and content creation',
+      descriptionKey: 'gemini',
       color: 'bg-purple-500',
       lightColor: 'bg-purple-100',
       textColor: 'text-purple-600',
@@ -62,7 +62,7 @@ export function Resumen() {
       name: 'Notebook',
       category: 'General Tools',
       icon: Bot,
-      description: 'AI-powered note-taking and organization',
+      descriptionKey: 'notebook',
       color: 'bg-orange-500',
       lightColor: 'bg-orange-100',
       textColor: 'text-orange-600',
@@ -87,6 +87,9 @@ export function Resumen() {
     return {
       ...toolData,
       ...config,
+      description: config?.descriptionKey 
+        ? t.summary.toolDescriptions[config.descriptionKey as keyof typeof t.summary.toolDescriptions]
+        : '',
     };
   });
 
@@ -95,13 +98,6 @@ export function Resumen() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t.summary.title}</h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
-          {t.summary.subtitle}
-        </p>
-      </div>
 
       {/* Executive Summary - Usando llamada a API */}
       <ExecutiveSummary {...executiveSummary} />

@@ -8,7 +8,7 @@ export const translations = {
       analysis: 'Análise',
       settings: 'Configurações',
       admin: 'Admin',
-      adminEmail: 'admin@empresa.com',
+      adminEmail: 'admin@mercadolibre.com',
     },
     
     // Dashboard
@@ -64,13 +64,22 @@ export const translations = {
     // Resumen/Summary
     summary: {
       title: 'Resumo Executivo',
-      subtitle: 'Estado do último mês - Análise detalhada de adoção de ferramentas IA',
+      subtitle: 'Análise detalhada de adoção de ferramentas IA',
       codingTools: 'Ferramentas de Código',
       generalTools: 'Ferramentas Gerais',
       active: 'Ativo',
       dailyUsers: 'Usuários Diários',
       frequentUsers: 'Usuários Frequentes',
       lowUsage: 'Uso Baixo',
+      // Tool descriptions
+      toolDescriptions: {
+        windsurf: 'Editor de código com IA e sugestões inteligentes',
+        cursor: 'Editor de código com IA para desenvolvimento mais rápido',
+        copilot: 'Programador em par com IA do GitHub',
+        chatgpt: 'Assistente de IA conversacional para múltiplas tarefas',
+        gemini: 'IA do Google para pesquisa e criação de conteúdo',
+        notebook: 'Anotações e organização com IA',
+      },
     },
     
     // Executive Summary
@@ -136,7 +145,7 @@ export const translations = {
       analysis: 'Análisis',
       settings: 'Configuración',
       admin: 'Admin',
-      adminEmail: 'admin@empresa.com',
+      adminEmail: 'admin@mercadolibre.com',
     },
     
     // Dashboard
@@ -192,13 +201,22 @@ export const translations = {
     // Resumen/Summary
     summary: {
       title: 'Resumen Ejecutivo',
-      subtitle: 'Estado del último mes - Análisis detallado de adopción de herramientas IA',
+      subtitle: 'Análisis detallado de adopción de herramientas IA',
       codingTools: 'Herramientas de Código',
       generalTools: 'Herramientas Generales',
       active: 'Activo',
       dailyUsers: 'Usuarios Diarios',
       frequentUsers: 'Usuarios Frecuentes',
       lowUsage: 'Uso Bajo',
+      // Tool descriptions
+      toolDescriptions: {
+        windsurf: 'Editor de código con IA y sugerencias inteligentes',
+        cursor: 'Editor de código con IA para desarrollo más rápido',
+        copilot: 'Programador en par con IA de GitHub',
+        chatgpt: 'Asistente de IA conversacional para múltiples tareas',
+        gemini: 'IA de Google para investigación y creación de contenido',
+        notebook: 'Notas y organización con IA',
+      },
     },
     
     // Executive Summary
@@ -264,7 +282,7 @@ export const translations = {
       analysis: 'Analysis',
       settings: 'Settings',
       admin: 'Admin',
-      adminEmail: 'admin@company.com',
+      adminEmail: 'admin@mercadolibre.com',
     },
     
     // Dashboard
@@ -320,13 +338,22 @@ export const translations = {
     // Resumen/Summary
     summary: {
       title: 'Executive Summary',
-      subtitle: 'Last month status - Detailed analysis of AI tools adoption',
+      subtitle: 'Detailed analysis of AI tools adoption',
       codingTools: 'Coding Tools',
       generalTools: 'General Tools',
       active: 'Active',
       dailyUsers: 'Daily Users',
       frequentUsers: 'Frequent Users',
       lowUsage: 'Low Usage',
+      // Tool descriptions
+      toolDescriptions: {
+        windsurf: 'AI-powered code editor with intelligent suggestions',
+        cursor: 'AI-first code editor for faster development',
+        copilot: 'GitHub AI pair programmer',
+        chatgpt: 'Conversational AI assistant for multiple tasks',
+        gemini: 'Google AI for research and content creation',
+        notebook: 'AI-powered note-taking and organization',
+      },
     },
     
     // Executive Summary
@@ -440,6 +467,14 @@ type TranslationStructure = {
     dailyUsers: string;
     frequentUsers: string;
     lowUsage: string;
+    toolDescriptions: {
+      windsurf: string;
+      cursor: string;
+      copilot: string;
+      chatgpt: string;
+      gemini: string;
+      notebook: string;
+    };
   };
   executive: {
     title: string;

@@ -2,6 +2,8 @@ import { Globe, Moon, Sun } from 'lucide-react';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Card } from '../components/ui/card';
+import { IconBox } from '../components/ui/IconBox';
+import { OptionButton } from '../components/ui/OptionButton';
 
 export function Configuracion() {
   const { language, setLanguage, t } = useTranslation();
@@ -16,9 +18,7 @@ export function Configuracion() {
       {/* Language Settings */}
       <Card className="p-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
         <div className="flex items-start gap-4">
-          <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-            <Globe className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-          </div>
+          <IconBox icon={Globe} variant="blue" />
           
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -29,44 +29,29 @@ export function Configuracion() {
             </p>
             
             <div className="flex flex-wrap gap-3">
-              <button
+              <OptionButton
+                isSelected={language === 'es'}
                 onClick={() => setLanguage('es')}
-                className={`
-                  px-6 py-3 rounded-lg font-medium transition-all
-                  ${language === 'es'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                  }
-                `}
+                variant="blue"
               >
                 🇪🇸 {t.settings.spanish}
-              </button>
+              </OptionButton>
               
-              <button
+              <OptionButton
+                isSelected={language === 'en'}
                 onClick={() => setLanguage('en')}
-                className={`
-                  px-6 py-3 rounded-lg font-medium transition-all
-                  ${language === 'en'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                  }
-                `}
+                variant="blue"
               >
                 🇺🇸 {t.settings.english}
-              </button>
+              </OptionButton>
               
-              <button
+              <OptionButton
+                isSelected={language === 'pt'}
                 onClick={() => setLanguage('pt')}
-                className={`
-                  px-6 py-3 rounded-lg font-medium transition-all
-                  ${language === 'pt'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                  }
-                `}
+                variant="blue"
               >
                 🇧🇷 {t.settings.portuguese}
-              </button>
+              </OptionButton>
             </div>
           </div>
         </div>
@@ -75,13 +60,7 @@ export function Configuracion() {
       {/* Theme Settings */}
       <Card className="p-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
         <div className="flex items-start gap-4">
-          <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
-            {theme === 'dark' ? (
-              <Moon className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-            ) : (
-              <Sun className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-            )}
-          </div>
+          <IconBox icon={theme === 'dark' ? Moon : Sun} variant="purple" />
           
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -92,33 +71,23 @@ export function Configuracion() {
             </p>
             
             <div className="flex gap-3">
-              <button
+              <OptionButton
+                isSelected={theme === 'light'}
                 onClick={() => setTheme('light')}
-                className={`
-                  flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
-                  ${theme === 'light'
-                    ? 'bg-purple-600 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                  }
-                `}
+                variant="purple"
               >
                 <Sun className="w-5 h-5" />
                 {t.settings.lightTheme}
-              </button>
+              </OptionButton>
               
-              <button
+              <OptionButton
+                isSelected={theme === 'dark'}
                 onClick={() => setTheme('dark')}
-                className={`
-                  flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
-                  ${theme === 'dark'
-                    ? 'bg-purple-600 text-white shadow-md'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                  }
-                `}
+                variant="purple"
               >
                 <Moon className="w-5 h-5" />
                 {t.settings.darkTheme}
-              </button>
+              </OptionButton>
             </div>
           </div>
         </div>

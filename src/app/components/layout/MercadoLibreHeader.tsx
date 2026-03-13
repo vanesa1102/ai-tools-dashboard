@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Menu } from 'lucide-react';
-import logo from '../../assets/logo_large_plus@2x.webp';
+import logo from '../../../assets/logo_large_plus@2x.webp';
 
 interface MercadoLibreHeaderProps {
   onMenuClick?: () => void;

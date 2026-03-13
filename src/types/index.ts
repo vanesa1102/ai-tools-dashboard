@@ -4,6 +4,8 @@ export type UsageLevel = 'No Use' | 'Low' | 'Frequent' | 'Daily';
 
 export type ToolCategory = 'Coding Tools' | 'General Tools';
 
+export type TimePeriod = '30days' | '90days' | '6months';
+
 export interface Tool {
   id: string;
   name: string;

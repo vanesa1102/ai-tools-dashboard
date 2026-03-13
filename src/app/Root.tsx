@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
-import { MercadoLibreHeader } from './components/MercadoLibreHeader';
+import { MercadoLibreHeader } from './components/layout/MercadoLibreHeader';
 import { Sidebar } from './components/layout/Sidebar';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import { ThemeProvider } from '../contexts/ThemeContext';

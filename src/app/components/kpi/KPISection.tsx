@@ -17,32 +17,28 @@ export function KPISection({ metrics }: KPISectionProps) {
         value={metrics.totalActiveUsers.toLocaleString()}
         change={metrics.changes.totalActiveUsers}
         icon={Users}
-        iconColor="text-purple-600"
-        iconBg="bg-purple-100"
+        variant="purple"
       />
       <KPICard
         title={t.dashboard.adoptionRate}
         value={`${metrics.adoptionRate}%`}
         change={metrics.changes.adoptionRate}
         icon={TrendingUp}
-        iconColor="text-blue-600"
-        iconBg="bg-blue-100"
+        variant="blue"
       />
       <KPICard
         title={t.dashboard.activeTools}
         value={metrics.activeTools}
         change={metrics.changes.activeTools}
         icon={Zap}
-        iconColor="text-green-600"
-        iconBg="bg-green-100"
+        variant="green"
       />
       <KPICard
         title={t.dashboard.engagementScore}
         value={metrics.engagementScore}
         change={metrics.changes.engagementScore}
         icon={Target}
-        iconColor="text-orange-600"
-        iconBg="bg-orange-100"
+        variant="orange"
       />
     </div>
   );

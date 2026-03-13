@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { AdoptionService } from '../services/adoptionService';
-import { TimePeriod } from '../mock/dashboardDataByPeriod';
-import type { AdoptionRecord } from '../types';
+import type { TimePeriod, AdoptionRecord } from '../types';
 
 interface UseAdoptionTrendResult {
   data: AdoptionRecord[] | null;

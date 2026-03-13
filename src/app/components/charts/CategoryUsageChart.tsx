@@ -1,6 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Card } from '../ui/card';
 import { useTranslation } from '../../../contexts/LanguageContext';
+import { useTheme } from '../../../contexts/ThemeContext';
 import type { CategoryUsage } from '../../../types';
 
 interface CategoryUsageChartProps {
@@ -10,6 +11,8 @@ interface CategoryUsageChartProps {
 
 export function CategoryUsageChart({ data, loading = false }: CategoryUsageChartProps) {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   
   return (
     <Card className="p-6 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
@@ -28,27 +31,28 @@ export function CategoryUsageChart({ data, loading = false }: CategoryUsageChart
       ) : (
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={data} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#374151' : '#e5e7eb'} />
             <XAxis 
               type="number" 
-              stroke="#6b7280" 
+              stroke={isDark ? '#9ca3af' : '#6b7280'}
               style={{ fontSize: '12px' }}
-              tick={{ fill: '#6b7280' }}
+              tick={{ fill: isDark ? '#9ca3af' : '#6b7280' }}
             />
             <YAxis 
               dataKey="category" 
               type="category" 
-              stroke="#6b7280" 
+              stroke={isDark ? '#9ca3af' : '#6b7280'}
               style={{ fontSize: '12px' }} 
               width={120}
-              tick={{ fill: '#6b7280' }}
+              tick={{ fill: isDark ? '#9ca3af' : '#6b7280' }}
             />
             <Tooltip 
               contentStyle={{ 
-                backgroundColor: 'white', 
-                border: '1px solid #e5e7eb',
+                backgroundColor: isDark ? '#1f2937' : 'white',
+                border: `1px solid ${isDark ? '#374151' : '#e5e7eb'}`,
                 borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                color: isDark ? '#f3f4f6' : '#111827'
               }}
             />
             <Bar 

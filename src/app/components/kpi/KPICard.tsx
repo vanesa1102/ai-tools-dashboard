@@ -1,17 +1,19 @@
 import { LucideIcon } from 'lucide-react';
 import { Card } from '../ui/card';
+import { IconBox } from '../ui/IconBox';
 import { useTranslation } from '../../../contexts/LanguageContext';
+
+type IconVariant = 'purple' | 'blue' | 'green' | 'orange' | 'red' | 'yellow';
 
 interface KPICardProps {
   title: string;
   value: string | number;
   change: number;
   icon: LucideIcon;
-  iconColor: string;
-  iconBg: string;
+  variant?: IconVariant;
 }
 
-export function KPICard({ title, value, change, icon: Icon, iconColor, iconBg }: KPICardProps) {
+export function KPICard({ title, value, change, icon, variant = 'blue' }: KPICardProps) {
   const { t } = useTranslation();
   const isPositive = change >= 0;
   
@@ -28,9 +30,7 @@ export function KPICard({ title, value, change, icon: Icon, iconColor, iconBg }:
             <span className="text-sm text-gray-500 dark:text-gray-400">{t.dashboard.vsLastMonth}</span>
           </div>
         </div>
-        <div className={`p-3 rounded-lg ${iconBg} dark:opacity-20`}>
-          <Icon className={`w-6 h-6 ${iconColor}`} />
-        </div>
+        <IconBox icon={icon} variant={variant} />
       </div>
     </Card>
   );

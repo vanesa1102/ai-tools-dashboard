@@ -1,5 +1,6 @@
 import { Bot, Code, MessageSquare, Sparkles, TrendingUp, Users, Zap } from 'lucide-react';
 import { Card } from '../components/ui/card';
+import { IconBox } from '../components/ui/IconBox';
 import { useTranslation } from '../../contexts/LanguageContext';
 
 const tools = [
@@ -12,7 +13,7 @@ const tools = [
     users: 45,
     growth: 35.2,
     status: 'active',
-    description: 'AI-powered code editor with intelligent suggestions',
+    descriptionKey: 'windsurf',
     color: 'bg-cyan-500',
     lightColor: 'bg-cyan-100',
     textColor: 'text-cyan-600',
@@ -28,7 +29,7 @@ const tools = [
     users: 52,
     growth: 42.8,
     status: 'active',
-    description: 'AI-first code editor for faster development',
+    descriptionKey: 'cursor',
     color: 'bg-blue-500',
     lightColor: 'bg-blue-100',
     textColor: 'text-blue-600',
@@ -44,7 +45,7 @@ const tools = [
     users: 68,
     growth: 28.5,
     status: 'active',
-    description: 'GitHub AI pair programmer',
+    descriptionKey: 'copilot',
     color: 'bg-indigo-500',
     lightColor: 'bg-indigo-100',
     textColor: 'text-indigo-600',
@@ -61,7 +62,7 @@ const tools = [
     users: 125,
     growth: 45.3,
     status: 'active',
-    description: 'Conversational AI assistant for multiple tasks',
+    descriptionKey: 'chatgpt',
     color: 'bg-green-500',
     lightColor: 'bg-green-100',
     textColor: 'text-green-600',
@@ -77,7 +78,7 @@ const tools = [
     users: 78,
     growth: 52.1,
     status: 'active',
-    description: 'Google AI for research and content creation',
+    descriptionKey: 'gemini',
     color: 'bg-purple-500',
     lightColor: 'bg-purple-100',
     textColor: 'text-purple-600',
@@ -93,7 +94,7 @@ const tools = [
     users: 42,
     growth: 18.7,
     status: 'active',
-    description: 'AI-powered note-taking and organization',
+    descriptionKey: 'notebook',
     color: 'bg-orange-500',
     lightColor: 'bg-orange-100',
     textColor: 'text-orange-600',
@@ -132,9 +133,7 @@ export function HerramientasIA() {
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total de Herramientas</p>
               <p className="text-3xl font-bold text-gray-900 dark:text-white">{tools.length}</p>
             </div>
-            <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-              <Bot className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-            </div>
+            <IconBox icon={Bot} variant="blue" size="lg" />
           </div>
         </Card>
 
@@ -144,9 +143,7 @@ export function HerramientasIA() {
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Usuarios Totales</p>
               <p className="text-3xl font-bold text-gray-900 dark:text-white">{totalUsers}</p>
             </div>
-            <div className="p-3 bg-green-100 dark:bg-green-900 rounded-lg">
-              <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
-            </div>
+            <IconBox icon={Users} variant="green" size="lg" />
           </div>
         </Card>
 
@@ -156,9 +153,7 @@ export function HerramientasIA() {
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Crecimiento Promedio</p>
               <p className="text-3xl font-bold text-gray-900 dark:text-white">+{avgGrowth}%</p>
             </div>
-            <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
-              <TrendingUp className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-            </div>
+            <IconBox icon={TrendingUp} variant="purple" size="lg" />
           </div>
         </Card>
       </div>
@@ -181,7 +176,9 @@ export function HerramientasIA() {
               </div>
 
               <h3 className="font-semibold text-gray-900 dark:text-white mb-1 text-lg">{tool.name}</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{tool.description}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                {t.summary.toolDescriptions[tool.descriptionKey as keyof typeof t.summary.toolDescriptions]}
+              </p>
 
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between text-sm">
@@ -231,7 +228,9 @@ export function HerramientasIA() {
               </div>
 
               <h3 className="font-semibold text-gray-900 dark:text-white mb-1 text-lg">{tool.name}</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{tool.description}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                {t.summary.toolDescriptions[tool.descriptionKey as keyof typeof t.summary.toolDescriptions]}
+              </p>
 
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between text-sm">

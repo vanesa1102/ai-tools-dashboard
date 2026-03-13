@@ -1,4 +1,4 @@
-import { useAdoptionMetrics } from '../../hooks/useAdoptionMetrics';
+import { useState } from 'react';
 import { useKPIs } from '../../hooks/useKPIs';
 import { useAdoptionTrend } from '../../hooks/useAdoptionTrend';
 import { useToolsEvolution } from '../../hooks/useToolsEvolution';
@@ -6,8 +6,9 @@ import { useStaticCharts } from '../../hooks/useStaticCharts';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
-import { ErrorState } from '../components/layout/ErrorState';
-import { KPISection } from '../components/kpi/KPISection';
+import { ErrorState } from '../components/ui/ErrorState';
+import { KPISection } from '../components/kpi';
+import { KPISectionSkeleton } from '../components/skeletons/KPISectionSkeleton';
 import { AdoptionTrendChart } from '../components/charts/AdoptionTrendChart';
 import { ToolComparisonChart } from '../components/charts/ToolComparisonChart';
 import { CategoryUsageChart } from '../components/charts/CategoryUsageChart';
@@ -15,9 +16,10 @@ import { CodingToolsEvolutionChart } from '../components/charts/CodingToolsEvolu
 import { GeneralToolsEvolutionChart } from '../components/charts/GeneralToolsEvolutionChart';
 import { StatsCard } from '../components/stats/StatsCard';
 import { TimeFilter } from '../components/layout/TimeFilter';
+import type { TimePeriod } from '../../types';
 
 export function Dashboard() {
-  const { period, setPeriod } = useAdoptionMetrics();
+  const [period, setPeriod] = useState<TimePeriod>('30days');
   const { t } = useTranslation();
 
   // Intersection observers para lazy loading
@@ -55,13 +57,7 @@ export function Dashboard() {
 
       {/* KPI Cards - Lazy loading */}
       <div ref={kpiObserver.elementRef}>
-        {kpis ? (
-          <KPISection metrics={kpis} />
-        ) : (
-          <div className="h-32 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-          </div>
-        )}
+        {kpis ? <KPISection metrics={kpis} /> : <KPISectionSkeleton />}
       </div>
 
       {/* Charts Grid */}

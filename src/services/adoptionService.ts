@@ -1,25 +1,16 @@
-import type { DashboardData, ExecutiveSummaryData } from '../types';
-import { dashboardDataByPeriod, TimePeriod } from '../mock/dashboardDataByPeriod';
+import type { DashboardData, ExecutiveSummaryData, TimePeriod } from '../types';
 import { httpClient } from './httpClient';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export class AdoptionService {
   /**
-   * Fetch dashboard data for a specific time period
-   * Usa datos mock (para otras secciones del dashboard)
-   */
-  static async getDashboardData(period: TimePeriod = '30days'): Promise<DashboardData> {
-    await delay(800);
-    return dashboardDataByPeriod[period];
-  }
-
-  /**
    * Fetch executive summary from API
    * Sin fallback - lanza error si falla
    */
   static async getExecutiveSummary(): Promise<ExecutiveSummaryData> {
     console.log('📡 Fetching executive summary from API...');
+    await delay(500);
     const data = await httpClient.get<ExecutiveSummaryData>('/executive-summary');
     console.log('✅ Executive summary fetched successfully');
     return data;
@@ -31,6 +22,7 @@ export class AdoptionService {
    */
   static async getToolsSummary() {
     console.log('📡 Fetching tools summary from API...');
+    await delay(500);
     const data = await httpClient.get<Array<{
       id: number;
       tool: string;
@@ -51,6 +43,7 @@ export class AdoptionService {
    */
   static async getKPIs() {
     console.log('📡 Fetching KPIs from API...');
+    await delay(600);
     const data = await httpClient.get<{
       totalActiveUsers: number;
       adoptionRate: number;
@@ -73,6 +66,7 @@ export class AdoptionService {
    */
   static async getAdoptionTrend(period: TimePeriod = '30days') {
     console.log(`📡 Fetching adoption trend for ${period} from API...`);
+    await delay(700);
     const endpoint = `/adoption-trend-${period}`;
     const data = await httpClient.get<Array<{
       id: number;
@@ -109,6 +103,7 @@ export class AdoptionService {
    */
   static async getCodingToolsEvolution(period: TimePeriod = '30days') {
     console.log(`📡 Fetching coding tools evolution for ${period} from API...`);
+    await delay(800);
     const endpoint = `/coding-tools-evolution-${period}`;
     const data = await httpClient.get<Array<{
       id: number;
@@ -128,6 +123,7 @@ export class AdoptionService {
    */
   static async getGeneralToolsEvolution(period: TimePeriod = '30days') {
     console.log(`📡 Fetching general tools evolution for ${period} from API...`);
+    await delay(800);
     const endpoint = `/general-tools-evolution-${period}`;
     const data = await httpClient.get<Array<{
       id: number;
@@ -148,6 +144,7 @@ export class AdoptionService {
    */
   static async getToolComparison() {
     console.log('📡 Fetching tool comparison from API...');
+    await delay(600);
     const data = await httpClient.get<Array<{
       id: number;
       tool: string;
@@ -165,6 +162,7 @@ export class AdoptionService {
    */
   static async getCategoryUsage() {
     console.log('📡 Fetching category usage from API...');
+    await delay(600);
     const data = await httpClient.get<Array<{
       id: number;
       category: string;
@@ -180,6 +178,7 @@ export class AdoptionService {
    */
   static async getTopStats() {
     console.log('📡 Fetching top stats from API...');
+    await delay(600);
     const data = await httpClient.get<{
       mostPopular: { tool: string; users: number };
       fastestGrowing: { tool: string; users: number; growth: number };

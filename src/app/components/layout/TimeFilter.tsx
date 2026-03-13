@@ -1,5 +1,5 @@
 import { useTranslation } from '../../../contexts/LanguageContext';
-import { TimePeriod } from '../../../mock/dashboardDataByPeriod';
+import type { TimePeriod } from '../../../types';
 
 interface TimeFilterProps {
   value: TimePeriod;
