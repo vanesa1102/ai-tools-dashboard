@@ -1,9 +1,12 @@
 import { useAdoptionMetrics } from '../../hooks/useAdoptionMetrics';
+import { useKPIs } from '../../hooks/useKPIs';
+import { useAdoptionTrend } from '../../hooks/useAdoptionTrend';
+import { useToolsEvolution } from '../../hooks/useToolsEvolution';
+import { useStaticCharts } from '../../hooks/useStaticCharts';
+import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
-import { DashboardSkeleton } from '../components/layout/DashboardSkeleton';
 import { ErrorState } from '../components/layout/ErrorState';
-import { EmptyState } from '../components/layout/EmptyState';
 import { KPISection } from '../components/kpi/KPISection';
 import { AdoptionTrendChart } from '../components/charts/AdoptionTrendChart';
 import { ToolComparisonChart } from '../components/charts/ToolComparisonChart';
@@ -14,19 +17,29 @@ import { StatsCard } from '../components/stats/StatsCard';
 import { TimeFilter } from '../components/layout/TimeFilter';
 
 export function Dashboard() {
-  const { data, loading, error, refetch, period, setPeriod } = useAdoptionMetrics();
+  const { period, setPeriod } = useAdoptionMetrics();
   const { t } = useTranslation();
 
-  if (loading) {
-    return <DashboardSkeleton />;
-  }
+  // Intersection observers para lazy loading
+  const kpiObserver = useIntersectionObserver();
+  const trendObserver = useIntersectionObserver();
+  const evolutionObserver = useIntersectionObserver();
+  const staticChartsObserver = useIntersectionObserver();
 
-  if (error) {
-    return <ErrorState error={error} onRetry={refetch} />;
-  }
+  // Hooks con lazy loading
+  const { data: kpis, error: kpisError, refetch: refetchKPIs } = useKPIs(kpiObserver.hasBeenVisible);
+  const { data: adoptionTrend, loading: trendLoading, error: trendError, refetch: refetchTrend } = useAdoptionTrend(period, trendObserver.hasBeenVisible);
+  const { codingTools, generalTools, loading: evolutionLoading, error: evolutionError, refetch: refetchEvolution } = useToolsEvolution(period, evolutionObserver.hasBeenVisible);
+  const { toolComparison, categoryUsage, topStats, loading: staticLoading, error: staticError, refetch: refetchStatic } = useStaticCharts(staticChartsObserver.hasBeenVisible);
 
-  if (!data) {
-    return <EmptyState />;
+  const combinedError = kpisError || trendError || evolutionError || staticError;
+  
+  const handleRefetch = async () => {
+    await Promise.all([refetchKPIs(), refetchTrend(), refetchEvolution(), refetchStatic()]);
+  };
+
+  if (combinedError) {
+    return <ErrorState error={combinedError} onRetry={handleRefetch} />;
   }
 
   return (
@@ -40,46 +53,60 @@ export function Dashboard() {
         <TimeFilter value={period} onChange={setPeriod} />
       </div>
 
-      {/* KPI Cards */}
-      <KPISection metrics={data.kpis} />
+      {/* KPI Cards - Lazy loading */}
+      <div ref={kpiObserver.elementRef}>
+        {kpis ? (
+          <KPISection metrics={kpis} />
+        ) : (
+          <div className="h-32 flex items-center justify-center">
+            <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+          </div>
+        )}
+      </div>
 
       {/* Charts Grid */}
       <div className="space-y-6">
-        <AdoptionTrendChart data={data.adoptionTrend} loading={loading} />
+        {/* Adoption Trend - Lazy loading */}
+        <div ref={trendObserver.elementRef}>
+          <AdoptionTrendChart data={adoptionTrend || []} loading={trendLoading} />
+        </div>
         
-        {/* Evolution Charts by Category */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <CodingToolsEvolutionChart data={data.codingToolsEvolution} loading={loading} />
-          <GeneralToolsEvolutionChart data={data.generalToolsEvolution} loading={loading} />
+        {/* Evolution Charts by Category - Lazy loading */}
+        <div ref={evolutionObserver.elementRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <CodingToolsEvolutionChart data={codingTools || []} loading={evolutionLoading} />
+          <GeneralToolsEvolutionChart data={generalTools || []} loading={evolutionLoading} />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ToolComparisonChart data={data.toolComparison} loading={loading} />
-          <CategoryUsageChart data={data.categoryBreakdown} loading={loading} />
+        {/* Static Charts - Lazy loading */}
+        <div ref={staticChartsObserver.elementRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ToolComparisonChart data={toolComparison || []} loading={staticLoading} />
+          <CategoryUsageChart data={categoryUsage || []} loading={staticLoading} />
         </div>
       </div>
 
-      {/* Stats Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <StatsCard
-          title={t.dashboard.mostPopular}
-          value={data.topStats.mostPopular.tool}
-          subtitle={`${data.topStats.mostPopular.users.toLocaleString()} ${t.dashboard.activeUsersCount}`}
-          badge={{ text: t.common.top, variant: 'purple' }}
-        />
-        <StatsCard
-          title={t.dashboard.fastestGrowing}
-          value={data.topStats.fastestGrowing.tool}
-          subtitle={`${data.topStats.fastestGrowing.users.toLocaleString()} ${t.dashboard.activeUsersCount}`}
-          badge={{ text: `+${data.topStats.fastestGrowing.growth}%`, variant: 'green' }}
-        />
-        <StatsCard
-          title={t.dashboard.avgSessionTime}
-          value={`${data.topStats.avgSessionTime.minutes} min`}
-          subtitle={t.dashboard.perUserPerDay}
-          badge={{ text: `+${data.topStats.avgSessionTime.change}%`, variant: 'blue' }}
-        />
-      </div>
+      {/* Stats Summary - Usa los mismos datos de staticCharts */}
+      {topStats && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <StatsCard
+            title={t.dashboard.mostPopular}
+            value={topStats.mostPopular.tool}
+            subtitle={`${topStats.mostPopular.users.toLocaleString()} ${t.dashboard.activeUsersCount}`}
+            badge={{ text: t.common.top, variant: 'purple' }}
+          />
+          <StatsCard
+            title={t.dashboard.fastestGrowing}
+            value={topStats.fastestGrowing.tool}
+            subtitle={`${topStats.fastestGrowing.users.toLocaleString()} ${t.dashboard.activeUsersCount}`}
+            badge={{ text: `+${topStats.fastestGrowing.growth}%`, variant: 'green' }}
+          />
+          <StatsCard
+            title={t.dashboard.avgSessionTime}
+            value={`${topStats.avgSessionTime.minutes} min`}
+            subtitle={t.dashboard.perUserPerDay}
+            badge={{ text: `+${topStats.avgSessionTime.change}%`, variant: 'blue' }}
+          />
+        </div>
+      )}
     </DashboardLayout>
   );
 }

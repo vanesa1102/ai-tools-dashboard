@@ -6,6 +6,8 @@
   "description": "Professional dashboard for AI adoption metrics visualization",
   "scripts": {
     "dev": "vite",
+    "dev:api": "json-server --watch db.json --port 3001",
+    "dev:all": "npm run dev:api & npm run dev",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
@@ -39,8 +41,8 @@
     "@radix-ui/react-slot": "1.1.2",
     "@radix-ui/react-switch": "1.1.3",
     "@radix-ui/react-tabs": "1.1.3",
-    "@radix-ui/react-toggle-group": "1.1.2",
     "@radix-ui/react-toggle": "1.1.2",
+    "@radix-ui/react-toggle-group": "1.1.2",
     "@radix-ui/react-tooltip": "1.1.8",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -69,6 +71,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.1.12",
     "@vitejs/plugin-react": "4.7.0",
+    "json-server": "^0.17.4",
     "tailwindcss": "4.1.12",
     "vite": "6.3.5"
   },

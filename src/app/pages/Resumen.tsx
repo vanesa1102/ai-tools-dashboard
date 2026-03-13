@@ -1,19 +1,15 @@
-import { useState, useEffect } from 'react';
 import { ResumenSkeleton } from '../components/layout/ResumenSkeleton';
 import { ErrorState } from '../components/layout/ErrorState';
 import { EmptyState } from '../components/layout/EmptyState';
 import { ExecutiveSummary } from '../components/executive/ExecutiveSummary';
 import { Card } from '../components/ui/card';
-import { AdoptionService } from '../../services/adoptionService';
-import type { DashboardData } from '../../types';
 import { Bot, Code, MessageSquare, Sparkles, Users, Zap } from 'lucide-react';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useResumenData } from '../../hooks/useResumenData';
 
 export function Resumen() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
   const { t } = useTranslation();
+  const { executiveSummary, toolsSummary, loading, error, refetch } = useResumenData();
 
   // Tool definitions with icons and colors
   const toolsConfig = [
@@ -73,37 +69,6 @@ export function Resumen() {
     },
   ];
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        // Always fetch 30 days data for executive summary
-        const result = await AdoptionService.getDashboardData('30days');
-        setData(result);
-        setError(null);
-      } catch (err) {
-        setError(err as Error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const refetch = async () => {
-    try {
-      setLoading(true);
-      const result = await AdoptionService.getDashboardData('30days');
-      setData(result);
-      setError(null);
-    } catch (err) {
-      setError(err as Error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   if (loading) {
     return <ResumenSkeleton />;
   }
@@ -112,20 +77,16 @@ export function Resumen() {
     return <ErrorState error={error} onRetry={refetch} />;
   }
 
-  if (!data) {
+  if (!executiveSummary || !toolsSummary) {
     return <EmptyState />;
   }
 
-  // Merge tool data with configuration
-  const toolsWithData = data.usageLevelDistribution.map((toolData) => {
+  const toolsWithData = toolsSummary.map((toolData) => {
     const config = toolsConfig.find((c) => c.name === toolData.tool);
-    const comparison = data.toolComparison.find((t) => t.tool === toolData.tool);
     
     return {
       ...toolData,
       ...config,
-      totalUsers: comparison?.users || 0,
-      growth: 0, // We'll calculate this from trend data if needed
     };
   });
 
@@ -142,8 +103,8 @@ export function Resumen() {
         </p>
       </div>
 
-      {/* Executive Summary */}
-      <ExecutiveSummary {...data.executiveSummary} />
+      {/* Executive Summary - Usando llamada a API */}
+      <ExecutiveSummary {...executiveSummary} />
 
       {/* Coding Tools Section */}
       <div>

@@ -45,8 +45,7 @@ export const translations = {
       // Time filter
       last30Days: 'Últimos 30 dias',
       last90Days: 'Últimos 90 dias',
-      last12Months: 'Últimos 12 meses',
-      allTime: 'Todo o tempo',
+      last6Months: 'Últimos 6 meses',
       
       // Loading
       loadingData: 'Carregando dados...',
@@ -174,8 +173,7 @@ export const translations = {
       // Time filter
       last30Days: 'Últimos 30 días',
       last90Days: 'Últimos 90 días',
-      last12Months: 'Últimos 12 meses',
-      allTime: 'Todo el tiempo',
+      last6Months: 'Últimos 6 meses',
       
       // Loading
       loadingData: 'Cargando datos...',
@@ -303,8 +301,7 @@ export const translations = {
       // Time filter
       last30Days: 'Last 30 days',
       last90Days: 'Last 90 days',
-      last12Months: 'Last 12 months',
-      allTime: 'All time',
+      last6Months: 'Last 6 months',
       
       // Loading
       loadingData: 'Loading data...',
@@ -423,8 +420,7 @@ type TranslationStructure = {
     activeUsersCount: string;
     last30Days: string;
     last90Days: string;
-    last12Months: string;
-    allTime: string;
+    last6Months: string;
     loadingData: string;
     codingToolsEvolution: string;
     codingToolsEvolutionSubtitle: string;

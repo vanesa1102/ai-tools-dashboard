@@ -18,8 +18,7 @@ export function TimeFilter({ value, onChange }: TimeFilterProps) {
       >
         <option value="30days">{t.dashboard.last30Days}</option>
         <option value="90days">{t.dashboard.last90Days}</option>
-        <option value="12months">{t.dashboard.last12Months}</option>
-        <option value="alltime">{t.dashboard.allTime}</option>
+        <option value="6months">{t.dashboard.last6Months}</option>
       </select>
     </div>
   );

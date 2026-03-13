@@ -1,6 +1,6 @@
 import type { DashboardData } from '../types';
 
-export type TimePeriod = '30days' | '90days' | '12months' | 'alltime';
+export type TimePeriod = '30days' | '90days' | '6months';
 
 // Data for Last 30 Days (Weekly breakdown)
 const data30Days: DashboardData = {
@@ -157,6 +157,90 @@ const data90Days: DashboardData = {
     mostPopular: { tool: 'ChatGPT', users: 125 },
     fastestGrowing: { tool: 'Gemini', users: 78, growth: 50.0 },
     avgSessionTime: { minutes: 45.7, change: 10.8 },
+  },
+};
+
+// Data for Last 6 Months
+const data6Months: DashboardData = {
+  kpis: {
+    totalActiveUsers: 199,
+    adoptionRate: 99.5,
+    activeTools: 6,
+    engagementScore: 84.0,
+    changes: {
+      totalActiveUsers: 12.4,
+      adoptionRate: 6.2,
+      activeTools: 100.0,
+      engagementScore: 12.5,
+    },
+  },
+  executiveSummary: {
+    teamSize: 200,
+    dailyUsers: 163,
+    dailyPercentage: 81.5,
+    dailyChange: 16.4,
+    frequentUsers: 32,
+    frequentPercentage: 16.0,
+    frequentChange: 3.2,
+    lowUsers: 4,
+    lowPercentage: 2.0,
+    lowChange: -33.3,
+    noUseUsers: 1,
+    noUsePercentage: 0.5,
+    noUseChange: -75.0,
+    adoptionRate: 99.5,
+    lastUpdated: 'Marzo 2026',
+  },
+  adoptionTrend: [
+    { month: 'Oct 2025', ChatGPT: 100, Gemini: 60, Notebook: 35, Windsurf: 38, Cursor: 48, Copilot: 62 },
+    { month: 'Nov 2025', ChatGPT: 110, Gemini: 68, Notebook: 38, Windsurf: 42, Cursor: 50, Copilot: 65 },
+    { month: 'Dic 2025', ChatGPT: 115, Gemini: 72, Notebook: 40, Windsurf: 43, Cursor: 51, Copilot: 66 },
+    { month: 'Ene 2026', ChatGPT: 118, Gemini: 75, Notebook: 41, Windsurf: 44, Cursor: 51, Copilot: 67 },
+    { month: 'Feb 2026', ChatGPT: 122, Gemini: 76, Notebook: 41, Windsurf: 44, Cursor: 52, Copilot: 68 },
+    { month: 'Mar 2026', ChatGPT: 125, Gemini: 78, Notebook: 42, Windsurf: 45, Cursor: 52, Copilot: 68 },
+  ],
+  toolComparison: [
+    { tool: 'ChatGPT', users: 125, engagement: 113, category: 'General Tools' },
+    { tool: 'Gemini', users: 78, engagement: 70, category: 'General Tools' },
+    { tool: 'Notebook', users: 42, engagement: 36, category: 'General Tools' },
+    { tool: 'Copilot', users: 68, engagement: 60, category: 'Coding Tools' },
+    { tool: 'Cursor', users: 52, engagement: 48, category: 'Coding Tools' },
+    { tool: 'Windsurf', users: 45, engagement: 40, category: 'Coding Tools' },
+  ],
+  categoryBreakdown: [
+    { category: 'General Tools', value: 190 },
+    { category: 'Coding Tools', value: 120 },
+  ],
+  usageLevelDistribution: [
+    { tool: 'ChatGPT', daily: 85, frequent: 28, low: 12, noUse: 75 },
+    { tool: 'Gemini', daily: 48, frequent: 22, low: 8, noUse: 122 },
+    { tool: 'Notebook', daily: 22, frequent: 14, low: 6, noUse: 158 },
+    { tool: 'Copilot', daily: 42, frequent: 18, low: 8, noUse: 132 },
+    { tool: 'Cursor', daily: 35, frequent: 13, low: 4, noUse: 148 },
+    { tool: 'Windsurf', daily: 28, frequent: 12, low: 5, noUse: 155 },
+  ],
+  codingToolsEvolution: [
+    // Últimos 6 meses
+    { month: 'Oct 2025', noUse: 95, low: 17, frequent: 43, daily: 45 },
+    { month: 'Nov 2025', noUse: 90, low: 18, frequent: 45, daily: 47 },
+    { month: 'Dic 2025', noUse: 88, low: 19, frequent: 46, daily: 47 },
+    { month: 'Ene 2026', noUse: 85, low: 20, frequent: 48, daily: 47 },
+    { month: 'Feb 2026', noUse: 82, low: 21, frequent: 50, daily: 47 },
+    { month: 'Mar 2026', noUse: 80, low: 17, frequent: 53, daily: 50 },
+  ],
+  generalToolsEvolution: [
+    // Últimos 6 meses
+    { month: 'Oct 2025', noUse: 25, low: 26, frequent: 64, daily: 85 },
+    { month: 'Nov 2025', noUse: 20, low: 25, frequent: 66, daily: 89 },
+    { month: 'Dic 2025', noUse: 18, low: 24, frequent: 68, daily: 90 },
+    { month: 'Ene 2026', noUse: 15, low: 23, frequent: 65, daily: 97 },
+    { month: 'Feb 2026', noUse: 12, low: 22, frequent: 64, daily: 102 },
+    { month: 'Mar 2026', noUse: 10, low: 20, frequent: 65, daily: 105 },
+  ],
+  topStats: {
+    mostPopular: { tool: 'ChatGPT', users: 125 },
+    fastestGrowing: { tool: 'Windsurf', users: 45, growth: 18.4 },
+    avgSessionTime: { minutes: 50.2, change: 48.5 },
   },
 };
 
@@ -345,6 +429,5 @@ const dataAllTime: DashboardData = {
 export const dashboardDataByPeriod: Record<TimePeriod, DashboardData> = {
   '30days': data30Days,
   '90days': data90Days,
-  '12months': data12Months,
-  'alltime': dataAllTime,
+  '6months': data6Months,
 };

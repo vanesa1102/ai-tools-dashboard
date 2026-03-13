@@ -14,7 +14,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
       <div className="text-center max-w-md">
         <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-gray-900 mb-2">
-          {t('states.errorTitle')}
+          {t.states.errorTitle}
         </h3>
         <p className="text-gray-600 mb-4">{error.message}</p>
         {onRetry && (
@@ -22,7 +22,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
             onClick={onRetry}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
-            {t('states.tryAgain')}
+            {t.states.tryAgain}
           </button>
         )}
       </div>
